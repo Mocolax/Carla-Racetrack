@@ -21,7 +21,7 @@ CONFIG = {
     # CARLA / route
     'host': 'localhost',
     'port': 2000,
-    'waypoints_csv': './waypoints.csv',
+    'waypoints_csv': './waypoints_28_05.csv',
     'quality_level': 'Low',
     'vehicles': 0,
     'pedestrians': 0,
@@ -50,7 +50,7 @@ CONFIG = {
     'recorded_speed_margin_kmh': 8.0,
 
     # Vehicle / lateral control
-    'wheelbase': 4,
+    'wheelbase': 2.875,
     'max_steer_angle_deg': 70.0,
     'max_steer': 1.0,
     'steer_rate_limit': 0.08,
@@ -319,9 +319,10 @@ def build_looped_waypoints(waypoints, config):
     if laps == 1:
         return base_loop
 
+    loop_segment = base_loop[:-1]
     looped = []
     for _lap in range(laps):
-        looped.extend(clone_waypoint(waypoint) for waypoint in base_loop)
+        looped.extend(clone_waypoint(waypoint) for waypoint in loop_segment)
     logging.info(
         'expanded waypoint loop to %d laps (%d waypoints)',
         laps,
